@@ -1,0 +1,63 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ title }} · Student Performance{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+            <div><h1>{{ title }}</h1><p>Fields marked * are required.</p></div>
+        </div>
+    </div>
+
+    <div class="dashboard-content narrow">
+        <form method="post" enctype="multipart/form-data" class="dashboard-card form-card" novalidate>
+            {% csrf_token %}
+            {% include "dashboard/partials/form_errors.html" %}
+
+            <h2>Student details</h2>
+            <div class="form-grid">
+                {% include "dashboard/partials/field.html" with field=form.student_id %}
+                {% include "dashboard/partials/field.html" with field=form.name %}
+                {% include "dashboard/partials/field.html" with field=form.course %}
+                {% include "dashboard/partials/field.html" with field=form.class_name %}
+                {% include "dashboard/partials/field.html" with field=form.semester %}
+                {% include "dashboard/partials/field.html" with field=form.academic_year %}
+            </div>
+            {% include "dashboard/partials/field.html" with field=form.user %}
+
+            <h2>Marks &amp; attendance</h2>
+            <div class="form-grid three">
+                {% include "dashboard/partials/field.html" with field=form.python_marks %}
+                {% include "dashboard/partials/field.html" with field=form.database_marks %}
+                {% include "dashboard/partials/field.html" with field=form.statistics_marks %}
+                {% include "dashboard/partials/field.html" with field=form.machine_learning_marks %}
+                {% include "dashboard/partials/field.html" with field=form.web_development_marks %}
+                {% include "dashboard/partials/field.html" with field=form.communication_marks %}
+                {% include "dashboard/partials/field.html" with field=form.attendance %}
+            </div>
+
+            <h2>Photo</h2>
+            <div class="photo-row">
+                {% if student.profile_image %}
+                    <img id="imagePreview" class="avatar avatar-xl" src="{{ student.profile_image.url }}" alt="Current photo">
+                {% else %}
+                    <img id="imagePreview" class="avatar avatar-xl" src="" alt="" hidden>
+                    <span id="imageInitials" class="avatar avatar-xl">{{ student.initials|default:"?" }}</span>
+                {% endif %}
+                <div class="photo-fields">
+                    {% include "dashboard/partials/field.html" with field=form.profile_image %}
+                    <small class="help">JPG, PNG or WebP, up to 2 MB.</small>
+                    {% if student.profile_image %}
+                        <label class="check">{{ form.remove_image }} Remove current photo</label>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+                <a class="btn btn-outline" href="{% url 'student_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

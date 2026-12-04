@@ -1,0 +1,96 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Students · Student Performance{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+            <div><h1>Students</h1><p>Search, view, edit and manage student records.</p></div>
+            <div class="header-actions">
+                <a class="logout-btn" href="{% url 'analytics' %}">📊 Analytics</a>
+                <a class="primary-btn" href="{% url 'student_create' %}">+ Add Student</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+
+        <form method="get" class="toolbar">
+            <input type="search" name="q" value="{{ q }}" placeholder="Search name, ID, course or username…">
+            <select name="class" aria-label="Class">
+                <option value="">All classes</option>
+                {% for c in classes %}
+                    <option value="{{ c }}" {% if c == class_name %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+            <select name="status" aria-label="Status">
+                <option value="">All students</option>
+                <option value="top" {% if status == 'top' %}selected{% endif %}>Top performers (85%+)</option>
+                <option value="at_risk" {% if status == 'at_risk' %}selected{% endif %}>Needs attention</option>
+            </select>
+            <select name="sort" aria-label="Sort">
+                <option value="id" {% if sort == 'id' %}selected{% endif %}>Sort: ID (A–Z)</option>
+                <option value="-id" {% if sort == '-id' %}selected{% endif %}>Sort: ID (Z–A)</option>
+                <option value="name" {% if sort == 'name' %}selected{% endif %}>Sort: Name (A–Z)</option>
+                <option value="-name" {% if sort == '-name' %}selected{% endif %}>Sort: Name (Z–A)</option>
+                <option value="average" {% if sort == 'average' %}selected{% endif %}>Sort: Highest average</option>
+                <option value="low" {% if sort == 'low' %}selected{% endif %}>Sort: Lowest average</option>
+                <option value="attendance" {% if sort == 'attendance' %}selected{% endif %}>Sort: Attendance</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+            {% if q or class_name or status %}
+                <a class="btn btn-outline" href="{% url 'student_list' %}">Reset</a>
+            {% endif %}
+        </form>
+
+        <div class="dashboard-card table-card">
+            {% if page_obj.object_list %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Class</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                            <th>Attendance</th>
+                            <th class="right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in page_obj %}
+                        <tr>
+                            <td>
+                                <a class="person-cell" href="{{ s.get_absolute_url }}">
+                                    {% include "dashboard/partials/avatar.html" with student=s size="sm" %}
+                                    <span>{{ s.name }}<small>{{ s.student_id }}{% if s.user %} · @{{ s.user.username }}{% endif %}</small></span>
+                                </a>
+                            </td>
+                            <td>{{ s.class_name }}</td>
+                            <td>{% if s.has_marks %}{{ s.average }}%{% else %}—{% endif %}</td>
+                            <td>{% if s.has_marks %}<span class="badge-grade {{ s.grade_class }}">{{ s.grade }}</span>{% else %}—{% endif %}</td>
+                            <td>
+                                <span class="{% if s.needs_attention and s.attendance < 75 %}text-low{% endif %}">{{ s.attendance }}%</span>
+                            </td>
+                            <td class="right actions">
+                                <a class="btn btn-sm btn-outline" href="{% url 'student_detail' s.pk %}">View</a>
+                                <a class="btn btn-sm btn-outline" href="{% url 'student_update' s.pk %}">Edit</a>
+                                <a class="btn btn-sm btn-danger" href="{% url 'student_delete' s.pk %}">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No students found</h3>
+                    <p>Try a different search or <a href="{% url 'student_create' %}">add a new student</a>.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        {% include "dashboard/partials/pagination.html" %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ student.name }} · Student Performance{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+            <div class="header-person">
+                {% include "dashboard/partials/avatar.html" with student=student size="lg" %}
+                <div>
+                    <h1>{{ student.name }}</h1>
+                    <p>{{ student.student_id }} · {{ student.course }}</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a class="logout-btn" href="{% url 'student_list' %}">← All students</a>
+                <a class="primary-btn" href="{% url 'student_update' student.pk %}">Edit</a>
+                <a class="danger-btn" href="{% url 'student_delete' student.pk %}">Delete</a>
+            </div>
+        </div>
+    </div>
+    <div class="dashboard-content">
+        {% include "dashboard/partials/performance.html" %}
+    </div>
+</div>
+{% endblock %}

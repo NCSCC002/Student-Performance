@@ -1,0 +1,25 @@
+{% extends "dashboard/auth/base_auth.html" %}
+
+{% block title %}Register · Student Performance{% endblock %}
+{% block info_heading %}Join Us!{% endblock %}
+{% block info_text %}Create your student account and start tracking your academic journey.{% endblock %}
+{% block form_icon %}📝{% endblock %}
+{% block form_title %}Create Account{% endblock %}
+{% block form_subtitle %}Register as a student.{% endblock %}
+
+{% block form_body %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% include "dashboard/partials/form_errors.html" %}
+
+    {% for field in form %}
+        {% include "dashboard/partials/field.html" with field=field %}
+    {% endfor %}
+
+    <button type="submit" class="auth-button">Create Account</button>
+</form>
+
+<div class="auth-switch">
+    Already have an account? <a href="{% url 'student_login' %}">Login</a>
+</div>
+{% endblock %}

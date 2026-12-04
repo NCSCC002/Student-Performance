@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ activity.title }} · Student Performance{% endblock %}
+
+{% block content %}
+<div class="section">
+    <article class="detail-card">
+        <a class="back-link" href="{% url 'activity_list' %}">← All activities</a>
+
+        {% if activity.image %}
+            <img class="detail-image" src="{{ activity.image.url }}" alt="{{ activity.title }}">
+        {% endif %}
+
+        <div class="activity-date">{{ activity.icon }} {{ activity.get_category_display|upper }}</div>
+        <h1>{{ activity.title }}</h1>
+
+        <ul class="meta-list">
+            {% if activity.event_date %}<li>📅 {{ activity.event_date|date:"l, d F Y" }}</li>{% endif %}
+            {% if activity.location %}<li>📍 {{ activity.location }}</li>{% endif %}
+            <li>🕒 Posted {{ activity.created_at|date:"d M Y" }}</li>
+        </ul>
+
+        <div class="detail-body">{{ activity.description|linebreaks }}</div>
+
+        {% if user.is_staff %}
+        <div class="card-actions">
+            <a class="btn btn-outline" href="{% url 'activity_update' activity.pk %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'activity_delete' activity.pk %}">Delete</a>
+        </div>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

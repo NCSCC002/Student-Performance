@@ -1,0 +1,6 @@
+{# Usage: {% include "dashboard/partials/avatar.html" with student=obj size="sm" %}  (size: xs, sm, lg, xl) #}
+{% if student.profile_image %}
+    <img class="avatar avatar-{{ size|default:'sm' }}" src="{{ student.profile_image.url }}" alt="{{ student.name }}">
+{% else %}
+    <span class="avatar avatar-{{ size|default:'sm' }}">{{ student.initials }}</span>
+{% endif %}

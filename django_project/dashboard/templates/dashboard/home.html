@@ -1,0 +1,137 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">🎓 CHRIST UNIVERSITY</div>
+        <h1>Student <span>Performance</span> Portal</h1>
+        <p>
+            Monitor academic performance, track progress, explore campus
+            activities and stay connected with your academic journey.
+        </p>
+        <div class="hero-buttons">
+            {% if user.is_authenticated %}
+                <a class="primary-btn" href="{% url 'dashboard' %}">View Performance</a>
+                <a class="secondary-btn" href="{% url 'activity_list' %}">Explore Activities</a>
+            {% else %}
+                <a class="primary-btn" href="{% url 'student_login' %}">Login to Dashboard</a>
+                <a class="secondary-btn" href="{% url 'student_register' %}">Create Account</a>
+            {% endif %}
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat"><strong>6</strong><small>Subjects</small></div>
+            <div class="hero-stat"><strong>{{ student_count }}</strong><small>Students</small></div>
+            <div class="hero-stat"><strong>{{ activity_count }}</strong><small>Activities</small></div>
+            <div class="hero-stat">
+                <strong>{% if avg_attendance %}{{ avg_attendance }}%{% else %}—{% endif %}</strong>
+                <small>Avg. Attendance</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+    <div class="section-title">
+        <span>ABOUT</span>
+        <h2>Student Performance System</h2>
+        <p>A simple platform designed to help students monitor and understand their academic progress.</p>
+    </div>
+    <div class="about-grid">
+        <div class="about-card">
+            <div class="about-icon">📊</div>
+            <h3>Performance Tracking</h3>
+            <p>View marks, subject-wise performance, overall average and grades in one place.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">📈</div>
+            <h3>Academic Progress</h3>
+            <p>Compare yourself with your class and identify subjects that need improvement.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">🎯</div>
+            <h3>Set Your Goals</h3>
+            <p>See how far you are from the next grade and work towards better results.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">🏆</div>
+            <h3>Achievements</h3>
+            <p>Celebrate excellent marks, attendance and other academic achievements.</p>
+        </div>
+    </div>
+</div>
+
+<!-- LATEST ACTIVITIES (dynamic) -->
+{% if latest_activities %}
+<div class="section activities">
+    <div class="section-title">
+        <span>WHAT'S NEW</span>
+        <h2>Latest Activities</h2>
+        <p>The newest opportunities and events on campus.</p>
+    </div>
+    <div class="activity-grid">
+        {% for activity in latest_activities %}
+            {% include "dashboard/partials/activity_card.html" %}
+        {% endfor %}
+    </div>
+    <p class="center-link"><a class="btn btn-primary" href="{% url 'activity_list' %}">View all activities</a></p>
+</div>
+{% endif %}
+
+<!-- SLIDESHOW -->
+<div class="slideshow-section section">
+    <div class="section-title">
+        <span>CHRIST</span>
+        <h2>Campus Highlights</h2>
+        <p>Discover the vibrant academic and extracurricular environment.</p>
+    </div>
+
+    <div class="slideshow-wrapper">
+        <div class="slide active">
+            <img src="https://www.iccist.com/img/aboutChrist.png" alt="CHRIST University">
+            <div class="slide-overlay"><div class="slide-text">
+                <h3>CHRIST University</h3>
+                <p>A vibrant learning environment focused on academic excellence.</p>
+            </div></div>
+        </div>
+        <div class="slide alt1">
+            <div class="slide-overlay"><div class="slide-text">
+                <h3>Academic Excellence</h3>
+                <p>Learn, explore and build your skills through quality education.</p>
+            </div></div>
+        </div>
+        <div class="slide alt2">
+            <div class="slide-overlay"><div class="slide-text">
+                <h3>Student Life</h3>
+                <p>Take part in clubs, events, sports and cultural activities.</p>
+            </div></div>
+        </div>
+
+        <button class="slide-btn prev" type="button" data-slide="-1" aria-label="Previous slide">❮</button>
+        <button class="slide-btn next" type="button" data-slide="1" aria-label="Next slide">❯</button>
+
+        <div class="dots">
+            <span class="dot active" data-goto="0"></span>
+            <span class="dot" data-goto="1"></span>
+            <span class="dot" data-goto="2"></span>
+        </div>
+    </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-content">
+        🎓 CHRIST UNIVERSITY &nbsp;&nbsp;&nbsp;
+        📚 Academic Excellence &nbsp;&nbsp;&nbsp;
+        🏆 Student Achievements &nbsp;&nbsp;&nbsp;
+        🎭 Cultural Activities &nbsp;&nbsp;&nbsp;
+        ⚽ Sports &nbsp;&nbsp;&nbsp;
+        💻 Technology &nbsp;&nbsp;&nbsp;
+        🌟 Student Development
+    </div>
+</div>
+
+{% endblock %}

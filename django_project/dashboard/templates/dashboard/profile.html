@@ -1,0 +1,59 @@
+{% extends "dashboard/base.html" %}
+{% block title %}My Profile · Student Performance{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal details and account.</p>
+            </div>
+            {% if student %}
+            <div class="header-actions">
+                <a class="logout-btn" href="{% url 'profile_edit' %}">✏️ Edit Profile</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="dashboard-content">
+        {% if student %}
+        <div class="dashboard-card profile-card">
+            <div class="profile-side">
+                {% include "dashboard/partials/avatar.html" with student=student size="xl" %}
+                <h2>{{ student.name }}</h2>
+                <p class="muted">{{ student.student_id }}</p>
+                <a class="btn btn-primary btn-sm" href="{% url 'profile_edit' %}">Edit profile</a>
+            </div>
+            <div class="profile-main">
+                <div class="info-grid two">
+                    <div class="info-item"><small>Username</small><strong>{{ user.username }}</strong></div>
+                    <div class="info-item"><small>Email</small><strong>{{ user.email|default:"—" }}</strong></div>
+                    <div class="info-item"><small>Phone</small><strong>{{ student.phone|default:"—" }}</strong></div>
+                    <div class="info-item"><small>Date of birth</small><strong>{{ student.date_of_birth|date:"d M Y"|default:"—" }}</strong></div>
+                    <div class="info-item"><small>Course</small><strong>{{ student.course }}</strong></div>
+                    <div class="info-item"><small>Class</small><strong>{{ student.class_name }} · {{ student.semester }}</strong></div>
+                </div>
+                <div class="bio-box">
+                    <small>About me</small>
+                    <p>{{ student.bio|default:"You have not added a short bio yet."|linebreaksbr }}</p>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="dashboard-card">
+            <h2>{{ user.username }}</h2>
+            <p>This account has no student record, so there are no profile details to show.</p>
+            {% if user.is_staff %}<p class="muted">Staff accounts manage students from the <a href="{% url 'student_list' %}">Students</a> page.</p>{% endif %}
+        </div>
+        {% endif %}
+
+        <div class="dashboard-card">
+            <h2>Security</h2>
+            <p>Keep your account safe by using a strong password.</p>
+            <p><a class="btn btn-outline" href="{% url 'password_change' %}">🔑 Change password</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

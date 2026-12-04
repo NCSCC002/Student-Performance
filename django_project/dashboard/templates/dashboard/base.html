@@ -1,0 +1,102 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CHRIST Student Performance Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="top-bar">
+    <div><span class="live-dot"></span> CHRIST University</div>
+    <div class="live-time" id="liveTime">Loading time...</div>
+</div>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+    <a class="brand" href="{% url 'home' %}">Student<span>Performance</span></a>
+
+    <button class="nav-toggle" id="navToggle" type="button"
+            aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+    {% with url_name=request.resolver_match.url_name %}
+    <div class="nav-links" id="navLinks">
+        <a href="{% url 'home' %}" class="{% if url_name == 'home' %}active{% endif %}">Home</a>
+        <a href="{% url 'about' %}" class="{% if url_name == 'about' %}active{% endif %}">About</a>
+        <a href="{% url 'campus' %}" class="{% if url_name == 'campus' %}active{% endif %}">Campus</a>
+        <a href="{% url 'activity_list' %}" class="{% if request.path|slice:':12' == '/activities/' %}active{% endif %}">Activities</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="{% if url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+            {% if user.is_staff %}
+                <a href="{% url 'student_list' %}" class="{% if request.path|slice:':10' == '/students/' %}active{% endif %}">Students</a>
+                <a href="{% url 'analytics' %}" class="{% if url_name == 'analytics' %}active{% endif %}">Analytics</a>
+                <a href="{% url 'admin:index' %}">Admin</a>
+            {% endif %}
+
+            <a href="{% url 'profile' %}" class="nav-user">
+                {% if current_student.profile_image %}
+                    <img class="avatar avatar-xs" src="{{ current_student.profile_image.url }}" alt="">
+                {% elif current_student %}
+                    <span class="avatar avatar-xs">{{ current_student.initials }}</span>
+                {% else %}
+                    <span class="avatar avatar-xs">{{ user.username|slice:':1'|upper }}</span>
+                {% endif %}
+                {{ user.username }}
+            </a>
+
+            <form class="nav-form" method="post" action="{% url 'student_logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-login">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'student_register' %}" class="{% if url_name == 'student_register' %}active{% endif %}">Register</a>
+            <a class="nav-login" href="{% url 'student_login' %}">Login</a>
+        {% endif %}
+    </div>
+    {% endwith %}
+</nav>
+
+<!-- ================= FLASH MESSAGES ================= -->
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+            <span>{{ message }}</span>
+            <button type="button" class="alert-close" aria-label="Dismiss">×</button>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <h2>Student Performance</h2>
+    <p>Academic Performance Monitoring System</p>
+    <div class="footer-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'activity_list' %}">Activities</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'profile' %}">My Profile</a>
+        {% else %}
+            <a href="{% url 'student_login' %}">Login</a>
+            <a href="{% url 'student_register' %}">Register</a>
+        {% endif %}
+    </div>
+    <p>Designed using HTML, CSS and Django</p>
+    <p>© 2026 Student Performance Dashboard</p>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

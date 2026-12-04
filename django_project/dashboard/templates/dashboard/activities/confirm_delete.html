@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delete {{ activity.title }} · Student Performance{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="confirm-card">
+        <div class="confirm-icon">🗑️</div>
+        <h2>Delete this activity?</h2>
+        <p>You are about to permanently delete <strong>{{ activity.title }}</strong>. This cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions center">
+                <button type="submit" class="btn btn-danger">Yes, delete</button>
+                <a class="btn btn-outline" href="{% url 'activity_detail' activity.pk %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

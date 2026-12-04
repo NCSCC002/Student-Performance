@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Campus · Student Performance{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="section-title">
+        <span>CAMPUS</span>
+        <h2>CHRIST Campus Life</h2>
+        <p>Academic and student life beyond the classroom.</p>
+    </div>
+    <div class="about-grid">
+        <div class="about-card">
+            <div class="about-icon">🏫</div>
+            <h3>Academic Environment</h3>
+            <p>A learning environment that encourages knowledge, creativity and innovation.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">📖</div>
+            <h3>Library &amp; Learning</h3>
+            <p>Students can develop their knowledge through academic resources and learning.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">🎨</div>
+            <h3>Cultural Activities</h3>
+            <p>Students can participate in cultural programmes and creative events.</p>
+        </div>
+        <div class="about-card">
+            <div class="about-icon">🏃</div>
+            <h3>Sports</h3>
+            <p>Sports and physical activities provide opportunities for teamwork and fitness.</p>
+        </div>
+    </div>
+    <p class="center-link"><a class="btn btn-primary" href="{% url 'activity_list' %}">Browse student activities</a></p>
+</div>
+{% endblock %}

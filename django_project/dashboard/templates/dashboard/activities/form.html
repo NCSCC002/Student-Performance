@@ -1,0 +1,48 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{{ title }} · Student Performance{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+            <div><h1>{{ title }}</h1><p>Fields marked * are required.</p></div>
+        </div>
+    </div>
+
+    <div class="dashboard-content narrow">
+        <form method="post" enctype="multipart/form-data" class="dashboard-card form-card" novalidate>
+            {% csrf_token %}
+            {% include "dashboard/partials/form_errors.html" %}
+
+            <div class="form-grid">
+                {% include "dashboard/partials/field.html" with field=form.title %}
+                {% include "dashboard/partials/field.html" with field=form.category %}
+                {% include "dashboard/partials/field.html" with field=form.event_date %}
+                {% include "dashboard/partials/field.html" with field=form.location %}
+            </div>
+            {% include "dashboard/partials/field.html" with field=form.description %}
+
+            <h2>Image (optional)</h2>
+            <div class="photo-row">
+                {% if activity.image %}
+                    <img id="imagePreview" class="thumb-preview" src="{{ activity.image.url }}" alt="Current image">
+                {% else %}
+                    <img id="imagePreview" class="thumb-preview" src="" alt="" hidden>
+                {% endif %}
+                <div class="photo-fields">
+                    {% include "dashboard/partials/field.html" with field=form.image %}
+                    <small class="help">JPG, PNG or WebP, up to 2 MB.</small>
+                    {% if activity.image %}
+                        <label class="check">{{ form.remove_image }} Remove current image</label>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+                <a class="btn btn-outline" href="{% url 'activity_list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Delete {{ student.name }} · Student Performance{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="confirm-card">
+        <div class="confirm-icon">🗑️</div>
+        <h2>Delete this student?</h2>
+        <p>
+            You are about to permanently delete
+            <strong>{{ student.name }}</strong> ({{ student.student_id }})
+            together with all their marks and attendance. This cannot be undone.
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            {% if student.user and not student.user.is_staff and student.user != user %}
+                <label class="check">
+                    <input type="checkbox" name="delete_user" value="1">
+                    Also delete the login account “{{ student.user.username }}”
+                </label>
+            {% endif %}
+            <div class="form-actions center">
+                <button type="submit" class="btn btn-danger">Yes, delete</button>
+                <a class="btn btn-outline" href="{% url 'student_detail' student.pk %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

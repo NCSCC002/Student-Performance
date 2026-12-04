@@ -1,0 +1,29 @@
+<div class="activity-card">
+    {% if activity.image %}
+        <a href="{{ activity.get_absolute_url }}">
+            <img class="activity-thumb" src="{{ activity.image.url }}" alt="{{ activity.title }}">
+        </a>
+    {% else %}
+        <div class="activity-icon">{{ activity.icon }}</div>
+    {% endif %}
+
+    <div class="activity-date">
+        {{ activity.get_category_display|upper }}
+        {% if activity.event_date %}· {{ activity.event_date|date:"d M Y" }}{% endif %}
+    </div>
+    <h3><a href="{{ activity.get_absolute_url }}">{{ activity.title }}</a></h3>
+    <p>{{ activity.description|truncatewords:22 }}</p>
+    {% if activity.location %}<p class="activity-location">📍 {{ activity.location }}</p>{% endif %}
+
+    <div class="card-footer">
+        <span class="activity-tag">{{ activity.get_category_display }}</span>
+        <a class="link-more" href="{{ activity.get_absolute_url }}">Read more →</a>
+    </div>
+
+    {% if user.is_staff %}
+    <div class="card-actions">
+        <a class="btn btn-sm btn-outline" href="{% url 'activity_update' activity.pk %}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{% url 'activity_delete' activity.pk %}">Delete</a>
+    </div>
+    {% endif %}
+</div>

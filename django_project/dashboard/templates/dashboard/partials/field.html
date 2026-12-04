@@ -1,0 +1,9 @@
+{# One form field: label, input, help text and error messages. Usage: {% include "dashboard/partials/field.html" with field=form.name %} #}
+<div class="input-group{% if field.errors %} has-error{% endif %}">
+    <label for="{{ field.id_for_label }}">
+        {{ field.label }}{% if field.field.required %}<em class="req">*</em>{% endif %}
+    </label>
+    {{ field }}
+    {% if field.help_text %}<small class="help">{{ field.help_text|safe }}</small>{% endif %}
+    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+</div>

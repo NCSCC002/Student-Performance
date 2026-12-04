@@ -1,0 +1,137 @@
+{# Shared by the student dashboard and the staff "student detail" page. #}
+<!-- STAT CARDS -->
+<div class="stat-grid">
+    <div class="stat-card">
+        <span>📊</span><small>Overall Average</small>
+        <strong>{{ student.average }}%</strong>
+    </div>
+    <div class="stat-card">
+        <span>📅</span><small>Attendance</small>
+        <strong>{{ student.attendance }}%</strong>
+    </div>
+    <div class="stat-card">
+        <span>🏅</span><small>Class Rank</small>
+        <strong>{% if student.has_marks %}#{{ rank }} <em class="of">of {{ class_size }}</em>{% else %}—{% endif %}</strong>
+    </div>
+    <div class="stat-card">
+        <span>🏆</span><small>Overall Grade</small>
+        <strong>{% if student.has_marks %}{{ student.grade }}{% else %}—{% endif %}</strong>
+    </div>
+</div>
+
+<!-- INSIGHTS -->
+<div class="dashboard-card">
+    <h2>Performance Insights</h2>
+    <ul class="insight-list">
+        {% for item in insights %}
+            <li class="insight insight-{{ item.level }}">{{ item.text }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- STUDENT INFORMATION -->
+<div class="dashboard-card">
+    <h2>Student Information</h2>
+    <div class="info-grid">
+        <div class="info-item"><small>Student Name</small><strong>{{ student.name }}</strong></div>
+        <div class="info-item"><small>Student ID</small><strong>{{ student.student_id }}</strong></div>
+        <div class="info-item"><small>Course</small><strong>{{ student.course }}</strong></div>
+        <div class="info-item"><small>Semester</small><strong>{{ student.semester }}</strong></div>
+        <div class="info-item"><small>Academic Year</small><strong>{{ student.academic_year }}</strong></div>
+        <div class="info-item"><small>Class</small><strong>{{ student.class_name }}</strong></div>
+        <div class="info-item"><small>Email</small><strong>{{ student.user.email|default:"—" }}</strong></div>
+        <div class="info-item"><small>Phone</small><strong>{{ student.phone|default:"—" }}</strong></div>
+        <div class="info-item"><small>Login account</small><strong>{{ student.user.username|default:"Not linked" }}</strong></div>
+    </div>
+</div>
+
+<!-- SUBJECT PERFORMANCE -->
+<div class="dashboard-card">
+    <h2>Subject Performance</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                    <th>Class average</th>
+                    <th>Difference</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.label }}</td>
+                    <td>{{ row.marks }}/100</td>
+                    <td>{{ row.class_avg }}</td>
+                    <td><span class="diff diff-{{ row.diff_class }}">{{ row.diff_text }}</span></td>
+                    <td><span class="badge-grade {{ row.grade_class }}">{{ row.grade }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="note">“Class average” is the average of all students in {{ student.class_name }} ({{ class_size }} student{{ class_size|pluralize }}).</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="dashboard-card">
+    <h2>Performance Progress</h2>
+    <div class="progress-grid">
+        {% for row in rows %}
+        <div class="progress-item">
+            <div class="progress-label">
+                <span>{{ row.label }}</span>
+                <strong>{{ row.marks }}%</strong>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill {{ row.level }}" style="width: {{ row.marks }}%;"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ATTENDANCE -->
+<div class="dashboard-card">
+    <h2>Attendance</h2>
+    <div class="attendance-box">
+        <div class="attendance-circle {% if attendance_ok %}ok{% else %}low{% endif %}"
+             style="--p: {{ student.attendance }};">
+            <div class="attendance-inner">
+                <strong>{{ student.attendance }}%</strong>
+                <span>Attendance</span>
+            </div>
+        </div>
+        <div>
+            <h3>Attendance Overview</h3>
+            <p>Current attendance is {{ student.attendance }}% (class average {{ class_avg_attendance }}%).</p>
+            <p>
+                {% if attendance_ok %}
+                    This meets the required {{ attendance_required }}% — keep attending regularly.
+                {% else %}
+                    This is below the required {{ attendance_required }}%.
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div class="dashboard-card">
+    <h2>Achievements</h2>
+    {% if achievements %}
+    <div class="achievement-grid">
+        {% for a in achievements %}
+        <div class="achievement">
+            <div class="achievement-icon">{{ a.icon }}</div>
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="empty-note">No achievements yet. Score 90+ in a subject, keep attendance at 90%+, or reach an 85% average to earn them.</p>
+    {% endif %}
+</div>

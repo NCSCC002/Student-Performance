@@ -1,0 +1,31 @@
+{% extends "dashboard/auth/base_auth.html" %}
+
+{% block title %}Login · Student Performance{% endblock %}
+{% block info_heading %}Welcome Back!{% endblock %}
+{% block info_text %}Login to your student performance dashboard and track your academic journey.{% endblock %}
+{% block form_title %}Student Login{% endblock %}
+{% block form_subtitle %}Enter your credentials to continue.{% endblock %}
+
+{% block form_body %}
+<form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "dashboard/partials/form_errors.html" %}
+
+    {% include "dashboard/partials/field.html" with field=form.username %}
+    {% include "dashboard/partials/field.html" with field=form.password %}
+
+    <div class="login-options">
+        <label class="remember">
+            {{ form.remember_me }} Remember me
+        </label>
+        <a href="{% url 'password_reset' %}">Forgot password?</a>
+    </div>
+
+    <button type="submit" class="auth-button">Login</button>
+</form>
+
+<div class="auth-switch">
+    Don't have an account? <a href="{% url 'student_register' %}">Register</a>
+</div>
+{% endblock %}

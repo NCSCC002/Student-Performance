@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+
+        <!-- LEFT SIDE -->
+        <div class="auth-info">
+            <div class="auth-logo">Student<span>Performance</span></div>
+            <h1>{% block info_heading %}Welcome!{% endblock %}</h1>
+            <p>{% block info_text %}Track your academic journey with the Student Performance Portal.{% endblock %}</p>
+
+            {% block info_features %}
+            <div class="auth-feature">
+                <div class="auth-feature-icon">📊</div>
+                <div><h3>Performance Tracking</h3><p>Track your marks and overall academic performance.</p></div>
+            </div>
+            <div class="auth-feature">
+                <div class="auth-feature-icon">📈</div>
+                <div><h3>Progress Analysis</h3><p>See subject-wise progress and where to improve.</p></div>
+            </div>
+            <div class="auth-feature">
+                <div class="auth-feature-icon">🏆</div>
+                <div><h3>Achievements</h3><p>Keep track of your achievements and goals.</p></div>
+            </div>
+            {% endblock %}
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="auth-form">
+            <div class="auth-header">
+                <div class="auth-header-icon">{% block form_icon %}🔐{% endblock %}</div>
+                <h2>{% block form_title %}{% endblock %}</h2>
+                <p>{% block form_subtitle %}{% endblock %}</p>
+            </div>
+            {% block form_body %}{% endblock %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

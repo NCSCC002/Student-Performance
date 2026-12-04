@@ -1,0 +1,50 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Edit Profile · Student Performance{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <div class="dashboard-header-inner">
+            <div><h1>Edit Profile</h1><p>Update your picture and personal details.</p></div>
+        </div>
+    </div>
+
+    <div class="dashboard-content narrow">
+        <form method="post" enctype="multipart/form-data" class="dashboard-card form-card" novalidate>
+            {% csrf_token %}
+            {% include "dashboard/partials/form_errors.html" with form=profile_form %}
+
+            <h2>Profile picture</h2>
+            <div class="photo-row">
+                {% if student.profile_image %}
+                    <img id="imagePreview" class="avatar avatar-xl" src="{{ student.profile_image.url }}" alt="Current picture">
+                {% else %}
+                    <img id="imagePreview" class="avatar avatar-xl" src="" alt="" hidden>
+                    <span id="imageInitials" class="avatar avatar-xl">{{ student.initials }}</span>
+                {% endif %}
+                <div class="photo-fields">
+                    {% include "dashboard/partials/field.html" with field=profile_form.profile_image %}
+                    <small class="help">JPG, PNG or WebP, up to 2 MB.</small>
+                    {% if student.profile_image %}
+                        <label class="check">{{ profile_form.remove_image }} Remove current picture</label>
+                    {% endif %}
+                </div>
+            </div>
+
+            <h2>Personal details</h2>
+            <div class="form-grid">
+                {% include "dashboard/partials/field.html" with field=profile_form.name %}
+                {% include "dashboard/partials/field.html" with field=account_form.email %}
+                {% include "dashboard/partials/field.html" with field=profile_form.phone %}
+                {% include "dashboard/partials/field.html" with field=profile_form.date_of_birth %}
+            </div>
+            {% include "dashboard/partials/field.html" with field=profile_form.bio %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save changes</button>
+                <a class="btn btn-outline" href="{% url 'profile' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
